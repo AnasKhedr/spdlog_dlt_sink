@@ -11,6 +11,7 @@ RUN apt update && apt install -y \
     wget \
     curl \
     vim \
+    libdlt-dev \
     dlt-daemon \
     dlt-tools \
     libspdlog-dev \
