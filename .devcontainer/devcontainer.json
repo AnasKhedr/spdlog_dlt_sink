@@ -12,7 +12,8 @@
 				"ms-vscode.cpptools",
 				"akiramiyakoda.cppincludeguard",
 				"twxs.cmake",
-				"oderwat.indent-rainbow"
+				"oderwat.indent-rainbow",
+				"mhutchie.git-graph"
 			]
 		}
 	}
