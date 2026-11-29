@@ -5,6 +5,8 @@
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
+	"remoteUser": "ubuntu",
+	"updateRemoteUserUID": true,
 	"customizations": {
 		"vscode": {
 			"extensions": [

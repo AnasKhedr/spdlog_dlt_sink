@@ -17,16 +17,18 @@ RUN apt update && apt install -y \
     libspdlog-dev \
     && apt clean
 
-RUN useradd --uid 1002 -U -m user
-USER user:user
+RUN mkdir -p /home/ubuntu/workspace && \
+    chown -R ubuntu:ubuntu /home/ubuntu
+
+ENV HOME=/home/ubuntu
+USER ubuntu
 
 # make sure that dlt-daemon restart as current user
 RUN dlt-daemon -d | true
 
-RUN mkdir -p /home/user/workspace && \
-    git clone https://github.com/gabime/spdlog.git /home/user/workspace/spdlog && \
-    git clone https://github.com/COVESA/dlt-daemon.git /home/user/workspace/dlt-daemon
+RUN git clone https://github.com/gabime/spdlog.git /home/ubuntu/workspace/spdlog && \
+    git clone https://github.com/COVESA/dlt-daemon.git /home/ubuntu/workspace/dlt-daemon
 
-WORKDIR /home/user/workspace
+WORKDIR /home/ubuntu/workspace
 
 CMD ["/usr/bin/bash"]
