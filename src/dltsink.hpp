@@ -10,12 +10,10 @@ public:
 
 protected:
   void sink_it_(const spdlog::details::log_msg &msg) override {
-    // log_msg is a struct containing the log entry info like level, timestamp,
-    // thread id etc. msg.payload (before v1.3.0: msg.raw) contains pre
-    // formatted log
 
-    // If needed (very likely but not mandatory), the sink formats the message
-    // before sending it to its final destination:
+    // limitation: no easy way to use DLT_LOG with other types of macros like DLT_UINT, DLT_CSTRING is the simplest way
+    // to log the message, but it will not be able to log other types of parameters like integers, floats, etc.
+    // but it's drawback is that we can't benifet from the reduced size of the log
     spdlog::memory_buf_t formatted;
     spdlog::sinks::base_sink<Mutex>::formatter_->format(msg, formatted);
     auto message = fmt::to_string(formatted);
@@ -45,7 +43,9 @@ protected:
     }
   }
 
-  void flush_() override {}
+  void flush_() override {
+    // DLT does not have a flush function, so we don't need to do anything here
+  }
 
 private:
   DltContext &ctx_;
@@ -53,5 +53,6 @@ private:
 
 #include "spdlog/details/null_mutex.h"
 #include <mutex>
+// dlt natively supports multi-threading, so we can use a mutex to protect the sink from concurrent access
 using dlt_sink_mt = dlt_sink<std::mutex>;
 using dlt_sink_st = dlt_sink<spdlog::details::null_mutex>;
