@@ -1,4 +1,5 @@
 //! check https://github.com/gabime/spdlog/wiki/Sinks#implementing-your-own-sink
+//! do simple smoke test on https://github.com/AnasKhedr/spdlog_dlt_sink
 
 #include "spdlog/sinks/base_sink.h"
 #include <dlt/dlt.h>
